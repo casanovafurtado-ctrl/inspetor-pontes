@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso Preparatório — Inspetor Nível II | Pontes e Viadutos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F0F2F5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 3rem;
+      color: #1A1A1A;
+    }
+
+    .page { width: 100%; max-width: 700px; }
+
+    /* ── HERO ── */
+    .hero { background: #003A6B; border-radius: 16px; position: relative; overflow: hidden; }
+    .hero-inner { position: relative; z-index: 2; padding: 2.5rem 2.5rem 2rem; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.2);
+      color: #A8D8FF; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 1.25rem;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; background: #4DB8FF; border-radius: 50%; flex-shrink: 0; }
+
+    .hero h1 { font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 0.75rem; }
+    .hero h1 .line1 { font-size: clamp(24px, 4vw, 34px); display: block; white-space: nowrap; }
+    .hero h1 .line2 { font-size: clamp(18px, 2.8vw, 26px); display: block; color: rgba(255,255,255,0.72); font-weight: 400; margin-top: 6px; letter-spacing: 0.01em; }
+    .hero h1 span { color: #4DB8FF; }
+    .hero-subtitle { font-size: 15.5px; color: rgba(255,255,255,0.7); margin-bottom: 1.75rem; line-height: 1.65; font-weight: 300; }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+    .badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85); font-size: 12px; padding: 5px 10px; border-radius: 6px;
+    }
+    .badge i { font-size: 14px; color: #4DB8FF; }
+
+    .hero-divider { border: none; border-top: 0.5px solid rgba(255,255,255,0.12); margin: 0 -2.5rem 0; }
+
+    .orgs-row { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; width: 100%; }
+    .org-block { flex: 1; padding: 0.75rem 1rem; }
+    .org-sep { width: 0.5px; height: 36px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+    .org-block { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
+    .org-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+    .org-name { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .org-sep { width: 0.5px; height: 32px; background: rgba(255,255,255,0.15); }
+
+    /* ── CARDS ── */
+    .body-section { padding: 1.25rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1.25rem; }
+    .info-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.75rem; }
+    .info-card-icon { width: 32px; height: 32px; border-radius: 8px; background: #E6F1FB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-card-icon i { font-size: 16px; color: #185FA5; }
+    .info-card h3 { font-size: 13px; font-weight: 600; color: #1A1A1A; }
+    .info-card p { font-size: 13px; color: #555; line-height: 1.65; }
+    .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .info-card ul li { font-size: 12.5px; color: #555; display: flex; align-items: flex-start; gap: 7px; line-height: 1.5; }
+    .info-card ul li::before { content: ''; width: 4px; height: 4px; background: #185FA5; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .full-card { grid-column: 1 / -1; }
+
+    .norma-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #E6F1FB; color: #185FA5;
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 0.7rem;
+    }
+    .cert-box {
+      background: #FFF8E6; border: 0.5px solid #F0C842; border-radius: 10px;
+      padding: 0.85rem 1rem; margin-top: 0.85rem;
+      font-size: 12px; color: #7A5C00; line-height: 1.6;
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .cert-box i { font-size: 15px; color: #C48B00; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── SEÇÕES DO FORMULÁRIO ── */
+    .form-section { grid-column: 1 / -1; background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1.5rem; }
+    .form-section h2 { font-size: 16px; font-weight: 700; color: #1A1A1A; margin-bottom: 0.3rem; }
+    .form-desc { font-size: 13px; color: #666; margin-bottom: 1.5rem; line-height: 1.5; }
+
+    .form-block { margin-bottom: 1.75rem; padding-bottom: 1.75rem; border-bottom: 0.5px solid rgba(0,0,0,0.07); }
+    .form-block:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .form-block-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; color: #003A6B;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      margin-bottom: 1rem;
+    }
+    .form-block-title i { font-size: 15px; color: #185FA5; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-full { grid-column: 1 / -1; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: #333; }
+    .field span.req { color: #C0392B; margin-left: 2px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: 'Inter', sans-serif; font-size: 13px; color: #1A1A1A;
+      background: #F7F9FC; border: 0.5px solid rgba(0,0,0,0.15);
+      border-radius: 8px; padding: 9px 12px; outline: none;
+      transition: border-color 0.15s, background 0.15s; width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #185FA5; background: #fff;
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+
+    /* ── RADIO ── */
+    .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .radio-opt {
+      display: grid; grid-template-columns: 18px 1fr; align-items: start; gap: 8px;
+      cursor: pointer; padding: 8px 10px; border-radius: 8px;
+      border: 0.5px solid rgba(0,0,0,0.1); background: #F7F9FC;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .radio-opt:hover { background: #EEF4FB; border-color: #185FA5; }
+    .radio-opt input[type="radio"] {
+      width: 16px; height: 16px; margin: 0; margin-top: 1px;
+      accent-color: #185FA5; cursor: pointer;
+    }
+    .radio-opt span { font-size: 13px; color: #333; line-height: 1.4; }
+
+    /* ── SUBMIT ── */
+    .submit-row { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .submit-note { font-size: 11.5px; color: #888; line-height: 1.5; max-width: 340px; }
+    .btn-submit {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #003A6B; color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+      padding: 11px 24px; border-radius: 8px; border: none; cursor: pointer;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #185FA5; }
+    .btn-submit:disabled { background: #aaa; cursor: not-allowed; }
+    .btn-submit i { font-size: 16px; }
+
+    .form-error-box {
+      background: #FFF0F0; border: 0.5px solid #F5C0C0; border-radius: 8px;
+      padding: 0.85rem 1rem; font-size: 13px; color: #A32D2D;
+      display: flex; gap: 8px; align-items: flex-start; margin-top: 1rem;
+    }
+    .form-error-box i { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+    .form-success-box { text-align: center; padding: 2.5rem 1rem; }
+    .success-icon {
+      width: 56px; height: 56px; background: #E8F5E9; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+    }
+    .success-icon i { font-size: 28px; color: #2E7D32; }
+    .form-success-box h3 { font-size: 18px; font-weight: 700; color: #1A1A1A; margin-bottom: 0.5rem; }
+    .form-success-box p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    .footer { margin-top: 1.5rem; text-align: center; font-size: 11px; color: #999; line-height: 1.6; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .hero-inner { padding: 1.75rem 1.5rem 1.5rem; }
+      .hero-divider { margin: 0 -1.5rem 1.25rem; }
+      .hero h1 { font-size: 22px; }
+      .body-section, .form-grid { grid-template-columns: 1fr; }
+      .full-card, .form-full { grid-column: 1; }
+      .submit-row { flex-direction: column; align-items: flex-start; }
+      .btn-submit { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <!-- Marca d'água ponte estaiada -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.05;pointer-events:none;z-index:1;" viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- tabuleiro -->
+      <rect x="0" y="220" width="700" height="12" rx="2" fill="white"/>
+      <!-- torres -->
+      <rect x="228" y="60" width="14" height="162" rx="2" fill="white"/>
+      <rect x="458" y="60" width="14" height="162" rx="2" fill="white"/>
+      <!-- capiteis -->
+      <rect x="210" y="44" width="52" height="18" rx="3" fill="white"/>
+      <rect x="440" y="44" width="52" height="18" rx="3" fill="white"/>
+      <!-- pilares abaixo tabuleiro -->
+      <rect x="228" y="232" width="14" height="68" rx="2" fill="white"/>
+      <rect x="458" y="232" width="14" height="68" rx="2" fill="white"/>
+      <!-- fundações -->
+      <rect x="206" y="295" width="58" height="10" rx="2" fill="white"/>
+      <rect x="436" y="295" width="58" height="10" rx="2" fill="white"/>
+      <!-- cabo principal -->
+      <path d="M10 222 Q350 14 690 222" stroke="white" stroke-width="4.5" fill="none"/>
+      <!-- cabos estai esquerda -->
+      <line x1="235" y1="60" x2="30"  y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="235" y1="60" x2="90"  y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="235" y1="60" x2="150" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="235" y1="60" x2="210" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="235" y1="60" x2="275" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="235" y1="60" x2="345" y2="222" stroke="white" stroke-width="1.8"/>
+      <!-- cabos estai direita -->
+      <line x1="465" y1="60" x2="670" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="465" y1="60" x2="610" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="465" y1="60" x2="550" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="465" y1="60" x2="490" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="465" y1="60" x2="425" y2="222" stroke="white" stroke-width="1.8"/>
+      <line x1="465" y1="60" x2="355" y2="222" stroke="white" stroke-width="1.8"/>
+      <!-- água -->
+      <path d="M0 268 Q175 260 350 268 Q525 276 700 268" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M0 282 Q175 274 350 282 Q525 290 700 282" stroke="white" stroke-width="1.2" fill="none"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="eyebrow">
+        <div class="eyebrow-dot"></div>
+        Nordeste · Preparatório para Certificação IBRACON · ABNT NBR 16230
+      </div>
+      <h1><span class="line1">Curso Preparatório <span style="color:#4DB8FF">Inspetor Nível II</span></span><span class="line2">Pontes e Viadutos</span></h1>
+      <p class="hero-subtitle">
+        Inspeção de estruturas de concreto conforme a ABNT NBR 16230 —
+        formação técnica para profissionais da engenharia estrutural e civil,
+        com realização prevista em Recife — PE.
+      </p>
+      <div class="hero-badges">
+        <div class="badge"><i class="ti ti-topology-star-3"></i> Público Nordeste</div>
+        <div class="badge"><i class="ti ti-calendar"></i> Data a confirmar</div>
+        <div class="badge"><i class="ti ti-map-pin"></i> Recife — PE</div>
+        <div class="badge"><i class="ti ti-certificate"></i> Prep. para cert. IBRACON</div>
+        <div class="badge"><i class="ti ti-info-circle"></i> Nível I não é pré-requisito</div>
+      </div>
+      <hr class="hero-divider">
+      <div class="orgs-row">
+        <div class="org-block"><span class="org-label">Idealização</span><span class="org-name">IBRACON</span></div>
+        <div class="org-sep"></div>
+        <div class="org-block"><span class="org-label">Organização</span><span class="org-name">IDD Educação Avançada</span></div>
+        <div class="org-sep"></div>
+        <div class="org-block"><span class="org-label">Apoio</span><span class="org-name">ALCONPAT Brasil</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS INFO -->
+  <div class="body-section">
+
+    <div class="info-card full-card">
+      <div class="norma-pill"><i class="ti ti-file-text" style="font-size:12px"></i> ABNT NBR 16230 — Qualificação e certificação de pessoal</div>
+      <p>
+        O curso prepara o profissional para o <strong>exame de certificação de Inspetor de Estruturas de Concreto — Nível II</strong> pelo IBRACON, habilitando para diagnóstico e prognóstico do estado de conservação de obras de arte especiais, com foco em pontes e viadutos, conforme os requisitos da ABNT NBR 16230:2013.
+      </p>
+      <div class="cert-box">
+        <i class="ti ti-alert-circle"></i>
+        <span>
+          <strong>Como funciona a certificação:</strong> o curso é preparatório — a certificação oficial é um processo separado, conduzido pelo IBRACON em parceria com a Global PCS (acreditada pelo INMETRO/ISO 17024). Exige documentação, prova teórica (mín. 70% de acertos) e prova prática em campo. O certificado tem validade de 5 anos com manutenção anual.
+        </span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <div class="info-card-icon"><i class="ti ti-users"></i></div>
+        <h3>Para quem é</h3>
+      </div>
+      <ul>
+        <li>Engenheiros civis e estruturais</li>
+        <li>Arquitetos e urbanistas</li>
+        <li>Tecnólogos em construção civil</li>
+        <li>Profissionais com experiência na área</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <div class="info-card-icon"><i class="ti ti-list-check"></i></div>
+        <h3>O que o nível II abrange</h3>
+      </div>
+      <ul>
+        <li>Inspeção rotineira, especial e extraordinária</li>
+        <li>Avaliação de danos e manifestações patológicas</li>
+        <li>Pontes, viadutos e OAEs de concreto</li>
+        <li>Elaboração de relatórios técnicos</li>
+      </ul>
+    </div>
+
+    <!-- FORMULÁRIO -->
+    <div class="info-card form-section full-card" id="formCard">
+      <div id="formBody">
+        <h2>Manifeste seu interesse</h2>
+        <p class="form-desc">Esta é uma pesquisa de prospecção — sem compromisso. Os dados serão usados exclusivamente para avaliar a viabilidade e planejar a realização do curso.</p>
+
+        <!-- BLOCO 1: IDENTIFICAÇÃO -->
+        <div class="form-block">
+          <div class="form-block-title"><i class="ti ti-user"></i> Identificação</div>
+          <div class="form-grid">
+            <div class="field form-full">
+              <label>Nome completo <span class="req">*</span></label>
+              <input type="text" id="nome" placeholder="Seu nome completo">
+            </div>
+            <div class="field">
+              <label>E-mail <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="seu@email.com">
+            </div>
+            <div class="field">
+              <label>WhatsApp / Telefone <span class="req">*</span></label>
+              <input type="tel" id="telefone" placeholder="(81) 99999-9999">
+            </div>
+            <div class="field">
+              <label>Estado (UF) <span class="req">*</span></label>
+              <select id="estado">
+                <option value="">Selecione...</option>
+                <option>Alagoas (AL)</option>
+                <option>Bahia (BA)</option>
+                <option>Ceará (CE)</option>
+                <option>Maranhão (MA)</option>
+                <option>Paraíba (PB)</option>
+                <option>Pernambuco (PE)</option>
+                <option>Piauí (PI)</option>
+                <option>Rio Grande do Norte (RN)</option>
+                <option>Sergipe (SE)</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cidade <span class="req">*</span></label>
+              <input type="text" id="cidade" placeholder="Sua cidade">
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 2: PERFIL PROFISSIONAL -->
+        <div class="form-block">
+          <div class="form-block-title"><i class="ti ti-briefcase"></i> Perfil profissional</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Formação / Área de atuação <span class="req">*</span></label>
+              <select id="formacao">
+                <option value="">Selecione...</option>
+                <option>Engenharia Civil</option>
+                <option>Engenharia Estrutural</option>
+                <option>Arquitetura e Urbanismo</option>
+                <option>Tecnologia em Construção Civil</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cargo / Função</label>
+              <select id="cargo">
+                <option value="">Selecione...</option>
+                <option>Engenheiro(a) Júnior</option>
+                <option>Engenheiro(a) Pleno</option>
+                <option>Engenheiro(a) Sênior</option>
+                <option>Gestor(a) / Coordenador(a)</option>
+                <option>Diretor(a) / Sócio(a)</option>
+                <option>Professor(a) / Pesquisador(a)</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field form-full">
+              <label>Empresa / Instituição</label>
+              <input type="text" id="empresa" placeholder="Nome da empresa ou instituição onde atua">
+            </div>
+            <div class="field form-full">
+              <label>Tipo de organização</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Empresa privada de engenharia/consultoria"><span>Empresa privada de engenharia / consultoria</span></label>
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Órgão público (prefeitura, DNIT, DER, etc.)"><span>Órgão público (prefeitura, DNIT, DER etc.)</span></label>
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Construtora / empreiteira"><span>Construtora / empreiteira</span></label>
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Universidade / instituto de pesquisa"><span>Universidade / instituto de pesquisa</span></label>
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Autônomo / profissional liberal"><span>Autônomo / profissional liberal</span></label>
+                <label class="radio-opt"><input type="radio" name="tipoorg" value="Outro"><span>Outro</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 3: EXPERIÊNCIA -->
+        <div class="form-block">
+          <div class="form-block-title"><i class="ti ti-building-bridge"></i> Experiência em inspeção</div>
+          <div class="form-grid">
+            <div class="field form-full">
+              <label>Já realizou o Curso Preparatório Nível I? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="nivel1" value="Sim"><span>Sim</span></label>
+                <label class="radio-opt"><input type="radio" name="nivel1" value="Não"><span>Não</span></label>
+                <label class="radio-opt"><input type="radio" name="nivel1" value="Não, mas tenho experiência na área"><span>Não, mas tenho experiência na área</span></label>
+              </div>
+            </div>
+            <div class="field form-full">
+              <label>Já realizou inspeções em pontes ou viadutos? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="experiencia" value="Sim, regularmente"><span>Sim, regularmente</span></label>
+                <label class="radio-opt"><input type="radio" name="experiencia" value="Sim, algumas vezes"><span>Sim, algumas vezes</span></label>
+                <label class="radio-opt"><input type="radio" name="experiencia" value="Raramente / apenas acompanhei"><span>Raramente / apenas acompanhei</span></label>
+                <label class="radio-opt"><input type="radio" name="experiencia" value="Nunca realizei"><span>Nunca realizei</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 4: INTERESSE E INVESTIMENTO -->
+        <div class="form-block">
+          <div class="form-block-title"><i class="ti ti-chart-bar"></i> Interesse e investimento</div>
+          <div class="form-grid">
+            <div class="field form-full">
+              <label>Qual o seu nível de interesse em participar? <span class="req">*</span></label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="interesse" value="Tenho interesse confirmado e participarei"><span>Tenho interesse confirmado e participarei</span></label>
+                <label class="radio-opt"><input type="radio" name="interesse" value="Tenho interesse, mas depende das datas"><span>Tenho interesse, mas depende das datas</span></label>
+                <label class="radio-opt"><input type="radio" name="interesse" value="Tenho interesse, mas depende do valor"><span>Tenho interesse, mas depende do valor</span></label>
+                <label class="radio-opt"><input type="radio" name="interesse" value="Estou avaliando a possibilidade"><span>Estou avaliando a possibilidade</span></label>
+              </div>
+            </div>
+            <div class="field form-full">
+              <label>Considerando aulas teóricas e prática em campo, qual faixa de investimento seria viável para você?</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="investimento" value="Até R$ 1.500"><span>Até R$ 1.500</span></label>
+                <label class="radio-opt"><input type="radio" name="investimento" value="Até R$ 2.500"><span>Até R$ 2.500</span></label>
+                <label class="radio-opt"><input type="radio" name="investimento" value="Até R$ 3.500"><span>Até R$ 3.500</span></label>
+                <label class="radio-opt"><input type="radio" name="investimento" value="Até R$ 5.000"><span>Até R$ 5.000</span></label>
+              </div>
+            </div>
+
+            <div class="field form-full">
+              <label>Quem custearia o curso?</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="custeio" value="A empresa onde trabalho"><span>A empresa onde trabalho</span></label>
+                <label class="radio-opt"><input type="radio" name="custeio" value="Investimento próprio"><span>Investimento próprio</span></label>
+                <label class="radio-opt"><input type="radio" name="custeio" value="Parte empresa, parte próprio"><span>Parte empresa, parte próprio</span></label>
+                <label class="radio-opt"><input type="radio" name="custeio" value="Ainda não sei"><span>Ainda não sei</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 5: COMO SOUBE -->
+        <div class="form-block">
+          <div class="form-block-title"><i class="ti ti-speakerphone"></i> Como ficou sabendo</div>
+          <div class="form-grid">
+            <div class="field form-full">
+              <label>Como ficou sabendo desta iniciativa?</label>
+              <div class="radio-group">
+                <label class="radio-opt"><input type="radio" name="origem" value="Grupo de WhatsApp / Telegram"><span>Grupo de WhatsApp / Telegram</span></label>
+                <label class="radio-opt"><input type="radio" name="origem" value="Indicação de colega"><span>Indicação de colega</span></label>
+                <label class="radio-opt"><input type="radio" name="origem" value="Redes sociais"><span>Redes sociais</span></label>
+                <label class="radio-opt"><input type="radio" name="origem" value="ALCONPAT / IBRACON"><span>ALCONPAT / IBRACON</span></label>
+                <label class="radio-opt"><input type="radio" name="origem" value="Outro"><span>Outro</span></label>
+              </div>
+            </div>
+            <div class="field form-full">
+              <label>Observações ou dúvidas</label>
+              <textarea id="obs" placeholder="Escreva aqui caso tenha alguma pergunta ou comentário adicional."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div id="formError" class="form-error-box" style="display:none">
+          <i class="ti ti-alert-circle"></i>
+          <span id="formErrorMsg">Erro ao enviar. Tente novamente.</span>
+        </div>
+
+        <div class="submit-row">
+          <p class="submit-note">* Campos obrigatórios. Seus dados serão usados apenas para contato sobre este curso.</p>
+          <button class="btn-submit" id="btnSubmit" onclick="enviarFormulario()">
+            <i class="ti ti-send"></i> Enviar interesse
+          </button>
+        </div>
+      </div>
+
+      <!-- Sucesso -->
+      <div id="formSuccess" style="display:none">
+        <div class="form-success-box">
+          <div class="success-icon"><i class="ti ti-check"></i></div>
+          <h3>Interesse registrado!</h3>
+          <p>Obrigado pela resposta. Entraremos em contato em breve<br>com mais informações sobre o curso.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    IBRACON · IDD Educação Avançada · ALCONPAT Brasil<br>
+    Pesquisa de prospecção — 2026
+  </div>
+
+</div>
+<script>
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZOJyuu9MJnQYiJ24Zef3i4nZ-ZYRhAwcGRFBBhVC1jYXemF0yMmOcP5JxYb9a1M8h/exec';
+
+  function getRadio(name) {
+    var sel = document.querySelector('input[name="' + name + '"]:checked');
+    return sel ? sel.value : '';
+  }
+
+  function enviarFormulario() {
+    var btn = document.getElementById('btnSubmit');
+    var errBox = document.getElementById('formError');
+    var errMsg = document.getElementById('formErrorMsg');
+    errBox.style.display = 'none';
+
+    var dados = {
+      nome:        document.getElementById('nome').value.trim(),
+      email:       document.getElementById('email').value.trim(),
+      telefone:    document.getElementById('telefone').value.trim(),
+      estado:      document.getElementById('estado').value,
+      cidade:      document.getElementById('cidade').value.trim(),
+      formacao:    document.getElementById('formacao').value,
+      cargo:       document.getElementById('cargo').value,
+      empresa:     document.getElementById('empresa').value.trim(),
+      tipoorg:     getRadio('tipoorg'),
+      nivel1:      getRadio('nivel1'),
+      experiencia: getRadio('experiencia'),
+      interesse:   getRadio('interesse'),
+      investimento:getRadio('investimento'),
+      custeio:     getRadio('custeio'),
+      origem:      getRadio('origem'),
+      obs:         document.getElementById('obs').value.trim()
+    };
+
+    if (!dados.nome || !dados.email || !dados.telefone || !dados.estado || !dados.cidade || !dados.formacao) {
+      errMsg.textContent = 'Preencha todos os campos obrigatórios (*).';
+      errBox.style.display = 'flex'; return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email)) {
+      errMsg.textContent = 'Informe um e-mail válido.';
+      errBox.style.display = 'flex'; return;
+    }
+    if (!dados.nivel1) {
+      errMsg.textContent = 'Responda se já realizou o Nível I.';
+      errBox.style.display = 'flex'; return;
+    }
+    if (!dados.experiencia) {
+      errMsg.textContent = 'Informe sua experiência em inspeções.';
+      errBox.style.display = 'flex'; return;
+    }
+    if (!dados.interesse) {
+      errMsg.textContent = 'Informe seu nível de interesse.';
+      errBox.style.display = 'flex'; return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ti ti-loader"></i> Enviando...';
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(dados)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+      if (resp.status === 'ok') {
+        document.getElementById('formBody').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      } else {
+        throw new Error(resp.message || 'Erro no servidor');
+      }
+    })
+    .catch(function(e) {
+      errMsg.textContent = 'Erro ao enviar: ' + e.message + '. Tente novamente.';
+      errBox.style.display = 'flex';
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-send"></i> Enviar interesse';
+    });
+  }
+</script>
+</body>
+</html>
