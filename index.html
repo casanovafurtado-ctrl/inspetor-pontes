@@ -37,8 +37,8 @@
     .eyebrow-dot { width: 6px; height: 6px; background: #4DB8FF; border-radius: 50%; flex-shrink: 0; }
 
     .hero h1 { font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 0.75rem; }
-    .hero h1 .line1 { font-size: clamp(24px, 4vw, 34px); display: block; white-space: nowrap; }
-    .hero h1 .line2 { font-size: clamp(18px, 2.8vw, 26px); display: block; color: rgba(255,255,255,0.72); font-weight: 400; margin-top: 6px; letter-spacing: 0.01em; }
+    .hero h1 .line1 { font-size: 30px; display: block; white-space: nowrap; }
+    .hero h1 .line2 { font-size: 22px; display: block; color: rgba(255,255,255,0.72); font-weight: 400; margin-top: 6px; letter-spacing: 0.01em; }
     .hero h1 span { color: #4DB8FF; }
     .hero-subtitle { font-size: 15.5px; color: rgba(255,255,255,0.7); margin-bottom: 1.75rem; line-height: 1.65; font-weight: 300; }
 
@@ -173,6 +173,9 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 560px) {
       .hero-inner { padding: 1.75rem 1.5rem 1.5rem; }
+      .eyebrow { font-size: 9px; letter-spacing: 0.05em; padding: 5px 10px; }
+      .hero h1 .line1 { font-size: 20px; white-space: normal; }
+      .hero h1 .line2 { font-size: 17px; }
       .hero-divider { margin: 0 -1.5rem 1.25rem; }
       .hero h1 { font-size: 22px; }
       .body-section, .form-grid { grid-template-columns: 1fr; }
@@ -226,7 +229,7 @@
     <div class="hero-inner">
       <div class="eyebrow">
         <div class="eyebrow-dot"></div>
-        Nordeste · Preparatório para Certificação IBRACON · ABNT NBR 16230
+        Nordeste · Cert. IBRACON · ABNT NBR 16230
       </div>
       <h1><span class="line1">Curso Preparatório <span style="color:#4DB8FF">Inspetor Nível II</span></span><span class="line2">Pontes e Viadutos</span></h1>
       <p class="hero-subtitle">
